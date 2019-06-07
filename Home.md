@@ -1,0 +1,82 @@
+Hi, I'm Raz. I thought making this was a good idea.
+
+Here's how to use it:
+
+# Adding the enum entry
+Similar to adding new Card Colors to the game, your intent needs to be added to the intent list, and you do that by doing the following:
+```java
+import com.evacipated.cardcrawl.modthespire.lib.SpireEnum;
+import com.megacrit.cardcrawl.monsters.AbstractMonster;
+
+public class YourIntentEnum {
+	@SpireEnum
+	public static AbstractMonster.Intent YOUR_INTENT_HERE;
+}
+```
+Important to note: If you want your intent to display the damage number, it needs to have "ATTACK" somewhere in its name.
+
+# Custom Intent
+Your intent needs to be extended from the class "razintent.abstracts.CustomIntent".
+An example:
+```java
+
+import thevixen.enums.IntentEnum;
+
+public class YOURINTENT extends CustomIntent {
+
+    public static final String ID = YourMod.MOD_NAME + ":your_intent";
+    public static final String[] TEXT;
+
+    private static final UIStrings uiStrings;
+
+    //First parameter (Intent) is your Intent from the class above
+    //Second one (String) is the headline of your intent in its tooltip window when you hover over the enemy
+    //Third one (String) contains the path to the image you want floating above the enemy head
+    //Fourth one (String) contains the path to the image you want in the tooltip window
+    //Fifth one (Optional String) is a String that is displayed in the tooltip window if you don't override the description() Method.
+    public PsybeamIntent() {
+        super(YourIntentEnum.YOUR_INTENT_HERE, TEXT[0],
+                TheVixenMod.getResourcePath("ui/intent/ABOVE_ENEMY.png"),
+                TheVixenMod.getResourcePath("ui/intent/IN_TOOLTIP.png"),
+                "???");
+    }
+    
+    //(Optional) The return value of this function is displayed in the tooltip window.
+    //If you do not override this, the fifth parameter of CustomIntent's constructor will be displayed instead.
+    @Override
+    public String description(AbstractMonster mo) {
+        String result = TEXT[1];
+        result += ReflectionHacks.getPrivate(mo, AbstractMonster.class, "intentDmg");
+        result += TEXT[2];
+        result += TEXT[3];
+
+        return result;
+    }
+
+    //This allows you to add visual effects like the little green swirls on the debuff intent.
+    //The return value determins the interval how often it is called, in seconds.
+    @Override
+    public float updateVFXInInterval(AbstractMonster mo) {
+        this.intentVfx.add(new DebuffParticleEffect(mo.intentHb.cX, mo.intentHb.cY));
+        return 2.0F;
+    }
+
+    //If you do not like this method of updating VFX for whatever reason, you can also override
+    public void updateVFX(AbstractMonster mo) {
+        ...
+    }
+    //But why would you? The one above does all the work for you.
+
+    //Standard procedure for getting localization strings.
+    static {
+        uiStrings = CardCrawlGame.languagePack.getUIString(ID);
+        TEXT = uiStrings.TEXT;
+    }
+}```
+
+# Adding your Intent (Sorry, this is a necessary step)
+In your mod's receivePostInitialize method, use
+```java
+    RazIntent.addIntent(new YOURINTENT());
+```
+And that's it, you're done! Say your monster attacks using the intent that you @SpireEnum'd, and it should all be as you want it to be!
