@@ -20,7 +20,6 @@ Your intent needs to be extended from the class "razintent.abstracts.CustomInten
 An example:
 ```java
 
-import thevixen.enums.IntentEnum;
 
 public class YOURINTENT extends CustomIntent {
 
