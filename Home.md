@@ -72,11 +72,12 @@ public class YOURINTENT extends CustomIntent {
         uiStrings = CardCrawlGame.languagePack.getUIString(ID);
         TEXT = uiStrings.TEXT;
     }
-}```
+}
+```
 
-# Adding your Intent (Sorry, this is a necessary step)
-In your mod's receivePostInitialize method, use
+# Telling everyone your intent exists
+In your mod's receivePostInitialize method, add
 ```java
     RazIntent.addIntent(new YOURINTENT());
 ```
-And that's it, you're done! Say your monster attacks using the intent that you @SpireEnum'd, and it should all be as you want it to be!
+And that's it, you're done! Now, when your monster acts using the intent that you @SpireEnum'd, it should all be as you want it to be!
