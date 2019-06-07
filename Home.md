@@ -62,9 +62,12 @@ public class YOURINTENT extends CustomIntent {
     }
 
     //If you do not like this method of updating VFX for whatever reason, you can also override
+/*
+    @Override
     public void updateVFX(AbstractMonster mo) {
         ...
     }
+*/
     //But why would you? The one above does all the work for you.
 
     //Standard procedure for getting localization strings.
