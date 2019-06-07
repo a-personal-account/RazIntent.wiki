@@ -13,7 +13,7 @@ public class YourIntentEnum {
 	public static AbstractMonster.Intent YOUR_INTENT_HERE;
 }
 ```
-Important to note: If you want your intent to display the damage number, it needs to have "ATTACK" somewhere in its name.
+Important to note: If you want your intent to display the vanillagame damage number, it needs to have "ATTACK" somewhere in its name.
 
 # Custom Intent
 Your intent needs to be extended from the class "razintent.abstracts.CustomIntent".
@@ -34,7 +34,7 @@ public class YOURINTENT extends CustomIntent {
     //Third one (String) contains the path to the image you want floating above the enemy head (128x128 with plenty of spacing, just like with custom relics)
     //Fourth one (String) contains the path to the image you want in the tooltip window (64x64, no spacing needed)
     //Fifth one (Optional String) is a String that is displayed in the tooltip window if you don't override the description() Method.
-    public PsybeamIntent() {
+    public YOURINTENT() {
         super(YourIntentEnum.YOUR_INTENT_HERE, TEXT[0],
                 YOURMOD.getResourcePath("ui/intent/ABOVE_ENEMY.png"), //These are just the paths to my images.
                 YOURMOD.getResourcePath("ui/intent/IN_TOOLTIP.png"),  //Will differ for yours, of course.
@@ -51,6 +51,14 @@ public class YOURINTENT extends CustomIntent {
         result += TEXT[3];
 
         return result;
+    }
+
+    //If you want custom strings to display where the damage number usually is, you can use this method.
+    //It adjusts for stringlengths above 5 by displaying the message to the left, so it stays centered on your intent.
+    //You can put in newlines like in the example with " NL ", if you need that.
+    @Override
+    public String damageNumber(AbstractMonster am) {
+        return "whatever you want NL me to be, baby";
     }
 
     //This allows you to add visual effects like the little green swirls on the debuff intent.
