@@ -41,7 +41,8 @@ public class YOURINTENT extends CustomIntent {
                 "OPTIONAL STRING HERE");
     }
     
-    //(Optional) The return value of this function is displayed in the tooltip window.
+    //(Optional)
+    //The return value of this function is displayed in the tooltip window.
     //If you do not override this, the fifth parameter of CustomIntent's constructor will be displayed instead.
     @Override
     public String description(AbstractMonster mo) {
@@ -53,6 +54,7 @@ public class YOURINTENT extends CustomIntent {
         return result;
     }
 
+    //(Optional)
     //If you want custom strings to display where the damage number usually is, you can use this method.
     //It adjusts for stringlengths above 5 by displaying the message to the left, so it stays centered on your intent.
     //You can put in newlines like in the example with " NL ", if you need that.
@@ -61,6 +63,7 @@ public class YOURINTENT extends CustomIntent {
         return "whatever you want NL me to be, baby";
     }
 
+    //(Optional)
     //This allows you to add visual effects like the little green swirls on the debuff intent.
     //The return value determins the interval how often it is called, in seconds.
     @Override
