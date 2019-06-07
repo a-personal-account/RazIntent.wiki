@@ -56,18 +56,23 @@ public class YOURINTENT extends CustomIntent {
     //This allows you to add visual effects like the little green swirls on the debuff intent.
     //The return value determins the interval how often it is called, in seconds.
     @Override
-    public float updateVFXInInterval(AbstractMonster mo) {
-        this.intentVfx.add(new DebuffParticleEffect(mo.intentHb.cX, mo.intentHb.cY));
-        return 2.0F;
+    public float updateVFXInInterval(AbstractMonster mo, ArrayList<AbstractGameEffect> intentVfx) {
+        AbstractGameEffect sb = new DebuffParticleEffect(mo.intentHb.cX, mo.intentHb.cY);
+        sb.renderBehind = false; //True means it's rendered behind the intent icon, if possible.
+
+        intentVfx.add(sb); //The important part.
+        //intentVfx is a private field in mo, I added it to the methodparams so people wouldn't have to add Reflectionhacks themselves.
+
+        return 2.0F; //Executed every 2 seconds.
     }
 
     //If you do not like this method of updating VFX for whatever reason, you can also override
-/*
+    /*
     @Override
     public void updateVFX(AbstractMonster mo) {
         ...
     }
-*/
+    */
     //But why would you? The one above does all the work for you.
 
     //Standard procedure for getting localization strings.
