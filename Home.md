@@ -93,7 +93,7 @@ And that's it, you're done! Now, when your monster acts using the intent that yo
 
 
 ### Just for completion's sake: A localizationfile that would work with this
-<projectroot>/src/main/resources/localization/eng/UIStrings.json
+\<projectroot\>/src/main/resources/localization/eng/UIStrings.json
 ```
 {
 
