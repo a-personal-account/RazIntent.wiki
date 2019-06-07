@@ -37,7 +37,7 @@ public class YOURINTENT extends CustomIntent {
         super(YourIntentEnum.YOUR_INTENT_HERE, TEXT[0],
                 TheVixenMod.getResourcePath("ui/intent/ABOVE_ENEMY.png"),
                 TheVixenMod.getResourcePath("ui/intent/IN_TOOLTIP.png"),
-                "???");
+                "OPTIONAL STRING HERE");
     }
     
     //(Optional) The return value of this function is displayed in the tooltip window.
