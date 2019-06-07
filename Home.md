@@ -22,11 +22,12 @@ An example:
 
 
 public class YOURINTENT extends CustomIntent {
-
+    //That's just how I do IDs, you might do it differently.
     public static final String ID = YourMod.MOD_NAME + ":your_intent";
-    public static final String[] TEXT;
 
+    //For Localization. See https://github.com/daviscook477/BaseMod/wiki/Custom-Strings for more infos on that.
     private static final UIStrings uiStrings;
+    private static final String[] TEXT;
 
     //First parameter (Intent) is your Intent from the class above
     //Second one (String) is the headline of your intent in its tooltip window when you hover over the enemy
@@ -35,8 +36,8 @@ public class YOURINTENT extends CustomIntent {
     //Fifth one (Optional String) is a String that is displayed in the tooltip window if you don't override the description() Method.
     public PsybeamIntent() {
         super(YourIntentEnum.YOUR_INTENT_HERE, TEXT[0],
-                TheVixenMod.getResourcePath("ui/intent/ABOVE_ENEMY.png"),
-                TheVixenMod.getResourcePath("ui/intent/IN_TOOLTIP.png"),
+                YOURMOD.getResourcePath("ui/intent/ABOVE_ENEMY.png"), //These are just the paths to my images.
+                YOURMOD.getResourcePath("ui/intent/IN_TOOLTIP.png"),  //Will differ for yours, of course.
                 "OPTIONAL STRING HERE");
     }
     
@@ -88,3 +89,23 @@ In your mod's receivePostInitialize method, add
     RazIntent.addIntent(new YOURINTENT());
 ```
 And that's it, you're done! Now, when your monster acts using the intent that you @SpireEnum'd, it should all be as you want it to be!
+
+
+
+### Just for completion's sake: A localizationfile that would work with this
+<projectroot>/src/main/resources/localization/eng/UIStrings.json
+```
+{
+
+  ...
+
+  "YOURMOD:your_intent": {
+    "TEXT": [
+      "High Quality Intent",
+      "This enemy intends to NL do something involving the number #b",
+      " and ",
+      "Stuff."
+    ]
+  }
+}
+```
