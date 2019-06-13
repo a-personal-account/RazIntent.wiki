@@ -29,11 +29,13 @@ public class YOURINTENT extends CustomIntent {
     private static final UIStrings uiStrings;
     private static final String[] TEXT;
 
-    //First parameter (Intent) is your Intent from the class above
-    //Second one (String) is the headline of your intent in its tooltip window when you hover over the enemy
-    //Third one (String) contains the path to the image you want floating above the enemy head (128x128 with plenty of spacing, just like with custom relics)
-    //Fourth one (String) contains the path to the image you want in the tooltip window (64x64, no spacing needed)
-    //Fifth one (Optional String) is a String that is displayed in the tooltip window if you don't override the description() Method.
+    /**
+     * First parameter (Intent) is your Intent from the class above
+     * Second one (String) is the headline of your intent in its tooltip window when you hover over the enemy
+     * Third one (String) contains the path to the image you want floating above the enemy head (128x128 with plenty of spacing, just like with custom relics)
+     * Fourth one (String) contains the path to the image you want in the tooltip window (64x64, no spacing needed)
+     * Fifth one (Optional String) is a String that is displayed in the tooltip window if you don't override the description() Method.
+    */
     public YOURINTENT() {
         super(YourIntentEnum.YOUR_INTENT_HERE, TEXT[0],
                 YOURMOD.getResourcePath("ui/intent/ABOVE_ENEMY.png"), //These are just the paths to my images.
@@ -41,9 +43,11 @@ public class YOURINTENT extends CustomIntent {
                 "OPTIONAL STRING HERE");
     }
     
-    //(Optional)
-    //The return value of this function is displayed in the tooltip window.
-    //If you do not override this, the fifth parameter of CustomIntent's constructor will be displayed instead.
+    /**
+     * (Optional)
+     * The return value of this function is displayed in the tooltip window.
+     * If you do not override this, the fifth parameter of CustomIntent's constructor will be displayed instead.
+    */
     @Override
     public String description(AbstractMonster mo) {
         String result = TEXT[1];
@@ -54,18 +58,22 @@ public class YOURINTENT extends CustomIntent {
         return result;
     }
 
-    //(Optional)
-    //If you want custom strings to display where the damage number usually is, you can use this method.
-    //It adjusts for stringlengths above 5 by displaying the message to the left, so it stays centered on your intent.
-    //You can put in newlines like in the example with " NL ", if you need that.
+    /**
+     * (Optional)
+     * If you want custom strings to display where the damage number usually is, you can use this method.
+     * It adjusts for stringlengths above 5 by displaying the message to the left, so it stays centered on your intent.
+     * You can put in newlines like in the example with " NL ", if you need that.
+    */
     @Override
     public String damageNumber(AbstractMonster am) {
         return "whatever you want NL me to be, baby";
     }
 
-    //(Optional)
-    //This allows you to add visual effects like the little green swirls on the debuff intent.
-    //The return value determins the interval how often it is called, in seconds.
+    /**
+     * (Optional)
+     * This allows you to add visual effects like the little green swirls on the debuff intent.
+     * The return value determins the interval how often it is called, in seconds.
+    */
     @Override
     public float updateVFXInInterval(AbstractMonster mo, ArrayList<AbstractGameEffect> intentVfx) {
         AbstractGameEffect sb = new DebuffParticleEffect(mo.intentHb.cX, mo.intentHb.cY);
